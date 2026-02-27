@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Israel Scripts</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* TOPO */
+header {
+    background: #020617;
+    padding: 20px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* MENU */
+nav {
+    background: #1e293b;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: #334155;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: #475569;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* CARDS */
+.script-card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    background: #020617;
+    color: #22c55e;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    resize: none;
+}
+
+/* FORM */
+.form-box {
+    background: #020617;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+button.add {
+    background: #22c55e;
+    color: black;
+    font-weight: bold;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #020617;
+    margin-top: 30px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="logo.png" alt="Israel Scripts Logo" style="width:250px;">
+</header>
+
+<nav>
+<button onclick="filtrar('todos')">Todos</button>
+<button onclick="filtrar('adoptme')">Adopt Me</button>
+<button onclick="filtrar('bloxfruits')">Blox Fruits</button>
+<button onclick="filtrar('brookhaven')">Brookhaven</button>
+<button onclick="filtrar('outros')">Outros</button>
+</nav>
+
+<div class="container">
+
+<!-- FORMULARIO -->
+<div class="form-box">
+<h3>Adicionar novo script</h3>
+
+<input type="text" id="titulo" placeholder="Nome do script">
+
+<select id="categoria">
+<option value="adoptme">Adopt Me</option>
+<option value="bloxfruits">Blox Fruits</option>
+<option value="brookhaven">Brookhaven</option>
+<option value="outros">Outros</option>
+</select>
+
+<textarea id="codigo" placeholder="Cole seu script aqui..."></textarea>
+
+<button class="add" onclick="adicionarScript()">Adicionar Script</button>
+</div>
+
+<!-- LISTA -->
+<div id="listaScripts"></div>
+
+</div>
+
+<footer>
+© 2026 - Israel Scripts
+</footer>
+
+<script>
+let scripts = [
+{
+titulo: "Auto Farm Adopt Me",
+categoria: "adoptme",
+codigo: "-- exemplo\nprint('Adopt Me Farm')"
+},
+{
+titulo: "Farm Level Blox Fruits",
+categoria: "bloxfruits",
+codigo: "-- exemplo\nprint('Blox Fruits Farm')"
+}
+];
+
+function renderizar(lista) {
+let container = document.getElementById("listaScripts");
+container.innerHTML = "";
+
+lista.forEach(s => {
+container.innerHTML += `
+<div class="script-card" data-cat="${s.categoria}">
+<h3>${s.titulo}</h3>
+<textarea readonly>${s.codigo}</textarea>
+</div>
+`;
+});
+}
+
+function filtrar(cat) {
+if(cat === "todos") {
+renderizar(scripts);
+} else {
+let filtrados = scripts.filter(s => s.categoria === cat);
+renderizar(filtrados);
+}
+}
+
+function adicionarScript() {
+let titulo = document.getElementById("titulo").value;
+let categoria = document.getElementById("categoria").value;
+let codigo = document.getElementById("codigo").value;
+
+if(titulo === "" || codigo === "") {
+alert("Preencha tudo!");
+return;
+}
+
+scripts.push({titulo, categoria, codigo});
+
+document.getElementById("titulo").value = "";
+document.getElementById("codigo").value = "";
+
+renderizar(scripts);
+}
+
+renderizar(scripts);
+</script>
+
+</body>
+</html>
